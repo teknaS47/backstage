@@ -19,22 +19,61 @@ import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction';
 import ListItemText from '@material-ui/core/ListItemText';
 import Switch from '@material-ui/core/Switch';
 import Tooltip from '@material-ui/core/Tooltip';
+import { makeStyles } from '@material-ui/core/styles';
 import { useSidebarPinState } from '@backstage/core-components';
 import { useTranslationRef } from '@backstage/frontend-plugin-api';
 import { userSettingsTranslationRef } from '../../translation';
 
+const useStyles = makeStyles(theme => ({
+  container: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    width: '100%',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingBottom: 8,
+    paddingRight: 16,
+  },
+  list: {
+    width: 'initial',
+    [theme.breakpoints.down('xs')]: {
+      width: '100%',
+      padding: `0 0 12px`,
+    },
+  },
+  listItemText: {
+    paddingRight: 0,
+    paddingLeft: 0,
+  },
+  listItemSecondaryAction: {
+    position: 'relative',
+    transform: 'unset',
+    top: 'auto',
+    right: 'auto',
+    paddingLeft: 5,
+    [theme.breakpoints.down('xs')]: {
+      paddingLeft: 0,
+    },
+  },
+}));
+
 /** @public */
 export const UserSettingsPinToggle = () => {
+  const classes = useStyles();
   const { isPinned, toggleSidebarPinState } = useSidebarPinState();
   const { t } = useTranslationRef(userSettingsTranslationRef);
 
   return (
-    <ListItem>
+    <ListItem
+      className={classes.list}
+      classes={{ container: classes.container }}
+    >
       <ListItemText
+        className={classes.listItemText}
         primary={t('pinToggle.title')}
         secondary={t('pinToggle.description')}
       />
-      <ListItemSecondaryAction>
+      <ListItemSecondaryAction className={classes.listItemSecondaryAction}>
         <Tooltip
           placement="top"
           arrow
